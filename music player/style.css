@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --bg-color: #f0f2f5;
+    --container-bg: #ffffff;
+    --text-color: #333;
+    --subtext-color: #555;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --progress-bar-bg: #e0e0e0;
+    --progress-bar-fill: #fe8daa;
+    --active-playlist-item: #fe8daa;
+    --active-playlist-text: white;
+    --button-color: #888;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --container-bg: #16213e;
+    --text-color: #e0e0e0;
+    --subtext-color: #a7a7a7;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --progress-bar-bg: #0f3460;
+    --progress-bar-fill: #e94560;
+    --active-playlist-item: #e94560;
+    --button-color: #a7a7a7;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s ease;
+}
+
+h1, h2 {
+    color: var(--text-color);
+}
+
+.music-container, .playlist-container {
+    background-color: var(--container-bg);
+    border-radius: 15px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    padding: 20px 30px;
+    margin: 20px 0;
+    width: 350px;
+    transition: background-color 0.3s ease;
+}
+
+/* --- Added Header --- */
+.header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 350px;
+    padding: 0 30px;
+}
+
+/* --- Player Styles (mostly unchanged, now using variables) --- */
+.music-info { text-align: center; }
+#title { margin: 0; font-size: 18px; color: var(--subtext-color); }
+#artist { font-size: 14px; color: var(--subtext-color); }
+.progress-container { background: var(--progress-bar-bg); border-radius: 5px; cursor: pointer; height: 4px; width: 100%; margin: 10px 0;}
+.progress { background-color: var(--progress-bar-fill); border-radius: 5px; height: 100%; width: 0%; transition: width 0.1s linear; }
+.navigation { display: flex; align-items: center; justify-content: center; z-index: 1; }
+.action-btn { background-color: transparent; border: 0; color: var(--button-color); font-size: 20px; cursor: pointer; padding: 10px; margin: 0 10px; }
+.action-btn.action-btn-big { color: var(--subtext-color); font-size: 30px; }
+.action-btn:focus { outline: 0; }
+.volume-container { display: flex; align-items: center; justify-content: center; margin-top: 10px; }
+#volume { width: 100px; margin: 0 10px; }
+
+/* --- Playlist & New Controls --- */
+.playlist-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+#search, #genre-filter {
+    width: 50%;
+    padding: 8px;
+    border: 1px solid var(--progress-bar-bg);
+    border-radius: 5px;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+#playlist { list-style-type: none; padding: 0; max-height: 150px; overflow-y: auto; }
+#playlist li { padding: 10px; cursor: pointer; border-bottom: 1px solid var(--progress-bar-bg); transition: background-color 0.2s; color: var(--subtext-color); }
+#playlist li:hover { background-color: var(--bg-color); }
+#playlist li.active { background-color: var(--active-playlist-item); color: var(--active-playlist-text); font-weight: 600; }
+.upload-container { text-align: center; margin-top: 15px; }
+
+/* --- Dark Mode Toggle Switch --- */
+.theme-switch-wrapper { display: flex; align-items: center; }
+.theme-switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: #e94560; }
+input:checked + .slider:before { transform: translateX(26px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
